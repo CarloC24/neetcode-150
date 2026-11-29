@@ -28,7 +28,7 @@ The input size tells you roughly how fast the solution has to be. A judge handle
 
 ## 1. Hash set / hash map: "have I seen this before?"
 
-**Solved:** [Contains Duplicate](contains-duplicate-array/), [Two Sum](two-sum/), [Valid Anagram](valid-anagram/), [Isomorphic Strings](isomorphic-strings/), [Find All Numbers Disappeared in an Array](find-all-numbers-disappeared-in-an-array/), [Divide Array Into Equal Pairs](divide-array-into-equal-pairs/), [Majority Element](majority-element/), [Majority Element II](majority-element-ii/), [Encode and Decode TinyURL](encode-and-decode-tinyurl/) (extra practice)
+**Solved:** [Contains Duplicate](contains-duplicate-array/), [Two Sum](two-sum/), [Valid Anagram](valid-anagram/), [Isomorphic Strings](isomorphic-strings/), [Find All Numbers Disappeared in an Array](find-all-numbers-disappeared-in-an-array/), [Divide Array Into Equal Pairs](divide-array-into-equal-pairs/), [Majority Element](majority-element/), [Majority Element II](majority-element-ii/), [Encode and Decode TinyURL](encode-and-decode-tinyurl/), [Design HashSet](design-hashset/) (extra practice)
 
 **When to use it:** you need to check for duplicates, find a pair that adds up to a target, count things, or match two collections against each other. It trades O(n) memory for O(1) lookups, which turns an O(n²) nested loop into O(n).
 
@@ -88,6 +88,18 @@ def encode(self, long_url):
     return self.encode_map[long_url]
 ```
 
+**Building one yourself** ([Design HashSet](design-hashset/)): hash the key to one of k buckets and keep a short linked list in each. That's *separate chaining*. A dummy head in every bucket means remove is always `cur.next = cur.next.next`, even for the first node. If keys are small bounded integers, a flag array (or a bitset, 32 flags per int) skips hashing entirely.
+
+```python
+def add(self, key):
+    cur = self.buckets[key % SIZE]      # dummy head, never None
+    while cur.next:
+        if cur.next.key == key:
+            return                      # already there: a set holds each key once
+        cur = cur.next
+    cur.next = ListNode(key)
+```
+
 **Common bugs:**
 - Inserting before looking up, so an element pairs with itself (in Two Sum, `[3]` with target 6).
 - Checking a mapping in only one direction when it must be one-to-one.
@@ -96,6 +108,7 @@ def encode(self, long_url):
 - Trusting Boyer-Moore without the majority guarantee. `[1, 2, 3]` returns `3`. If the problem doesn't promise a majority, count the candidate in a second pass.
 - Two-candidate voting that looks for an empty slot first. `[1, 1]` puts 1 in both slots, and `[1, 1, 2, 2, 2]` loses the 1.
 - Forgetting the quick length check when comparing two strings.
+- In a hand-built set, appending on `add` without checking the chain first, so `add(7), add(7), remove(7)` leaves a 7 behind. In a bitset, removing with XOR without checking `contains`, which adds a missing key.
 
 ---
 
