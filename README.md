@@ -66,6 +66,7 @@ Every problem has its own folder with:
 | 14 | [Longest Common Prefix](longest-common-prefix/) | Easy | Vertical scan, stop at first mismatch | O(n·m) | O(1) |
 | 27 | [Remove Element](remove-element/) | Easy | Two pointers, read and write | O(n) | O(1) |
 | 705 | [Design HashSet](design-hashset/) | Easy | Buckets of linked lists (separate chaining) | O(n/k) per call | O(k + n) |
+| 706 | [Design HashMap](design-hashmap/) | Easy | Chaining with (key, value) nodes; put updates in place | O(n/k) per call | O(k + n) |
 
 [hello-world/](hello-world/) checks that your Python and Java toolchains work. Run it first on a new machine.
 
