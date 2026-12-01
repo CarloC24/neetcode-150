@@ -18,7 +18,7 @@ A roadmap through all 150 NeetCode problems. Check a box off (`[x]`) when both t
 
 | Category | Done | Total |
 |---|---|---|
-| Arrays & Hashing | 5 | 9 |
+| Arrays & Hashing | 6 | 9 |
 | Two Pointers | 1 | 5 |
 | Sliding Window | 1 | 6 |
 | Stack | 1 | 7 |
@@ -36,7 +36,7 @@ A roadmap through all 150 NeetCode problems. Check a box off (`[x]`) when both t
 | Intervals | 0 | 6 |
 | Math & Geometry | 0 | 8 |
 | Bit Manipulation | 0 | 7 |
-| **Total** | **11** | **150** |
+| **Total** | **12** | **150** |
 
 Extra practice already done (not in the NeetCode 150): Length of Last Word, Score of a String, Time Needed to Buy Tickets, Is Subsequence, Isomorphic Strings, Can Place Flowers, Next Greater Element I, Longest Strictly Increasing or Strictly Decreasing Subarray, Find All Numbers Disappeared in an Array, Monotonic Array, Divide Array Into Equal Pairs, Number of Senior Citizens, Majority Element, Find Pivot Index, Minimum Changes To Make Alternating Binary String, Number of Students Unable to Eat Lunch, Sort Colors, Sort an Array, Encode and Decode TinyURL, Brick Wall, Majority Element II, Subarray Sum Equals K, Concatenation of Array, Longest Common Prefix, Remove Element, Design HashSet, Design HashMap.
 
@@ -53,7 +53,7 @@ Easy categories get shorter sessions. Harder ones get longer sessions, since a s
 
 | Phase | Category | Left (E / M / H) | Est. total | Minutes / day | ≈ Days |
 |---|---|---|---|---|---|
-| 1–2 | Arrays & Hashing | 0 / 4 / 0 | 3h 20m | 45 | 5 |
+| 1–2 | Arrays & Hashing | 0 / 3 / 0 | 2h 30m | 45 | 4 |
 | 2 | Two Pointers | 0 / 3 / 1 | 3h 50m | 45 | 6 |
 | 2 | Sliding Window | 0 / 3 / 2 | 5h 10m | 45 | 7 |
 | 2 | Stack | 0 / 5 / 1 | 5h 30m | 45 | 8 |
@@ -71,7 +71,7 @@ Easy categories get shorter sessions. Harder ones get longer sessions, since a s
 | 6 | Intervals | 1 / 4 / 1 | 5h 10m | 60 | 6 |
 | 6 | Math & Geometry | 2 / 6 / 0 | 6h 00m | 45 | 8 |
 | 6 | Bit Manipulation | 5 / 2 / 0 | 4h 10m | 45 | 6 |
-| | **Total** | **19 / 99 / 21** | **~120h** | | **~132 days** |
+| | **Total** | **19 / 98 / 21** | **~119h** | | **~131 days** |
 
 **Add 10–15 minutes of review every day** on top of the category time. Re-solve one problem you've already finished, from a blank file and without looking at your old solution. Pick one from an earlier category, so the old patterns stay fresh while you learn new ones.
 
@@ -79,7 +79,7 @@ Easy categories get shorter sessions. Harder ones get longer sessions, since a s
 - Phase 2 day, about 1 hour: 45 min on new problems, then 15 min of review.
 - Graphs or DP day, about 1h 30m to 1h 45m: 75–90 min on new problems, then 15 min of review.
 
-**Pace:** at 6 days a week, the remaining 139 problems take about **22–23 weeks**. If you can only do 4 days a week, plan on about 8 months.
+**Pace:** at 6 days a week, the remaining 138 problems take about **22–23 weeks**. If you can only do 4 days a week, plan on about 8 months.
 
 **Adjusting as you go:**
 - If a problem runs well past its estimate, stop at the daily time limit and pick it back up tomorrow. Don't turn one day into three hours.
@@ -93,7 +93,7 @@ Easy categories get shorter sessions. Harder ones get longer sessions, since a s
 These build directly on problems you've already solved. Each one also appears in its category below.
 
 1. [x] Merge Two Sorted Lists (E) — Linked List
-2. [ ] Group Anagrams (M) — Arrays & Hashing
+2. [x] Group Anagrams (M) — Arrays & Hashing
 3. [ ] Top K Frequent Elements (M) — Arrays & Hashing
 4. [x] Product of Array Except Self (M) — Arrays & Hashing
 5. [ ] Two Sum II – Input Array Is Sorted (M) — Two Pointers
@@ -109,7 +109,7 @@ These build directly on problems you've already solved. Each one also appears in
 - [x] Contains Duplicate (E)
 - [x] Valid Anagram (E)
 - [x] Two Sum (E)
-- [ ] Group Anagrams (M)
+- [x] Group Anagrams (M)
 - [ ] Top K Frequent Elements (M)
 - [x] Encode and Decode Strings (M)
 - [x] Product of Array Except Self (M)
