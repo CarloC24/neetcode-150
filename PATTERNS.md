@@ -28,7 +28,7 @@ The input size tells you roughly how fast the solution has to be. A judge handle
 
 ## 1. Hash set / hash map: "have I seen this before?"
 
-**Solved:** [Contains Duplicate](contains-duplicate-array/), [Two Sum](two-sum/), [Valid Anagram](valid-anagram/), [Group Anagrams](group-anagrams/), [Isomorphic Strings](isomorphic-strings/), [Find All Numbers Disappeared in an Array](find-all-numbers-disappeared-in-an-array/), [Divide Array Into Equal Pairs](divide-array-into-equal-pairs/), [Majority Element](majority-element/), [Majority Element II](majority-element-ii/), [Encode and Decode TinyURL](encode-and-decode-tinyurl/), [Design HashSet](design-hashset/), [Design HashMap](design-hashmap/) (extra practice)
+**Solved:** [Contains Duplicate](contains-duplicate-array/), [Two Sum](two-sum/), [Valid Anagram](valid-anagram/), [Group Anagrams](group-anagrams/), [Top K Frequent Elements](top-k-frequent-elements/), [Isomorphic Strings](isomorphic-strings/), [Find All Numbers Disappeared in an Array](find-all-numbers-disappeared-in-an-array/), [Divide Array Into Equal Pairs](divide-array-into-equal-pairs/), [Majority Element](majority-element/), [Majority Element II](majority-element-ii/), [Encode and Decode TinyURL](encode-and-decode-tinyurl/), [Design HashSet](design-hashset/), [Design HashMap](design-hashmap/) (extra practice)
 
 **When to use it:** you need to check for duplicates, find a pair that adds up to a target, count things, or match two collections against each other. It trades O(n) memory for O(1) lookups, which turns an O(n²) nested loop into O(n).
 
@@ -52,6 +52,20 @@ for s in strs:
         count[ord(c) - ord("a")] += 1
     groups[tuple(count)].append(s)     # not a list: lists can't be dict keys
 return list(groups.values())
+```
+
+**Top-k variant** ([Top K Frequent Elements](top-k-frequent-elements/)): count, then pick the k biggest counts. A count is between 1 and n, so it can index an array: bucket sort is O(n), and beats sorting (O(n log n)) and a size-k min-heap (O(n log k)).
+
+```python
+buckets = [[] for _ in range(len(nums) + 1)]   # n + 1: a count can be n
+for x, c in count.items():
+    buckets[c].append(x)
+res = []
+for c in range(len(nums), 0, -1):
+    for x in buckets[c]:
+        res.append(x)
+        if len(res) == k:
+            return res
 ```
 
 **In-place variant** ([Find All Numbers Disappeared in an Array](find-all-numbers-disappeared-in-an-array/)): when the values are exactly `1..n`, the array can be its own lookup table, because value `v` has a home at index `v - 1`. Mark "seen `v`" by making `nums[v - 1]` negative. That's O(1) space instead of a set.
@@ -120,6 +134,7 @@ def add(self, key):
 - Trusting Boyer-Moore without the majority guarantee. `[1, 2, 3]` returns `3`. If the problem doesn't promise a majority, count the candidate in a second pass.
 - Two-candidate voting that looks for an empty slot first. `[1, 1]` puts 1 in both slots, and `[1, 1, 2, 2, 2]` loses the 1.
 - Forgetting the quick length check when comparing two strings.
+- Top k with a heap: it must be a *min*-heap of size k, so the weakest of the top k is the one popped. Bucket sort needs n + 1 buckets, not n.
 - A grouping key that loses information: joining counts without a separator (a=1, b=11 and a=11, b=1 both give `"111000..."`), a set of letters, or a sum of letter codes.
 - In a hand-built set, appending on `add` without checking the chain first, so `add(7), add(7), remove(7)` leaves a 7 behind. In a map, `put` appending instead of updating, so `get` returns the old value. In a bitset, removing with XOR without checking `contains`, which adds a missing key.
 
