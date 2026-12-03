@@ -69,6 +69,7 @@ Every problem has its own folder with:
 | 27 | [Remove Element](remove-element/) | Easy | Two pointers, read and write | O(n) | O(1) |
 | 705 | [Design HashSet](design-hashset/) | Easy | Buckets of linked lists (separate chaining) | O(n/k) per call | O(k + n) |
 | 706 | [Design HashMap](design-hashmap/) | Easy | Chaining with (key, value) nodes; put updates in place | O(n/k) per call | O(k + n) |
+| 304 | [Range Sum Query 2D - Immutable](range-sum-query-2d-immutable/) | Medium | 2D prefix sums, four lookups per query | O(1) per query | O(m·n) |
 
 [hello-world/](hello-world/) checks that your Python and Java toolchains work. Run it first on a new machine.
 

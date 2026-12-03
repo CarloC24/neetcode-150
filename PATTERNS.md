@@ -389,7 +389,7 @@ return n <= 0
 
 ## 8. Prefix sums: range sums in O(1)
 
-**Solved:** [Product of Array Except Self](product-of-array-except-self/), [Find Pivot Index](find-pivot-index/), [Brick Wall](brick-wall/), [Subarray Sum Equals K](subarray-sum-equals-k/) (extra practice)
+**Solved:** [Product of Array Except Self](product-of-array-except-self/), [Find Pivot Index](find-pivot-index/), [Brick Wall](brick-wall/), [Subarray Sum Equals K](subarray-sum-equals-k/), [Range Sum Query 2D - Immutable](range-sum-query-2d-immutable/) (extra practice)
 
 **When to use it:** you need the sum of a range, or of everything before or after an index, many times over. Precompute running totals once, and any range sum becomes a subtraction instead of a loop.
 
@@ -398,6 +398,18 @@ prefix = [0] * (len(nums) + 1)       # prefix[i] = sum(nums[:i]); prefix[0] = 0 
 for i, x in enumerate(nums):
     prefix[i + 1] = prefix[i] + x
 range_sum = prefix[r + 1] - prefix[l] # sum(nums[l : r + 1])
+```
+
+**2D variant** ([Range Sum Query 2D - Immutable](range-sum-query-2d-immutable/)): `prefix[r][c]` is the sum of the rectangle above and to the left of `(r, c)`, padded with a zero row and column. A rectangle sum is inclusion-exclusion: everything, minus the strip above, minus the strip to the left, plus the corner both strips removed.
+
+```python
+for r in range(rows):
+    row_sum = 0
+    for c in range(cols):
+        row_sum += matrix[r][c]
+        prefix[r + 1][c + 1] = row_sum + prefix[r][c + 1]   # this row so far + all rows above
+p = prefix
+p[r2+1][c2+1] - p[r1][c2+1] - p[r2+1][c1] + p[r1][c1]       # + the corner: it was cut twice
 ```
 
 **Running variant:** if you only ever look at the sum before the current index, one variable replaces the array. For "left vs right" questions, the right side is `total - left - nums[i]`.
@@ -449,6 +461,7 @@ return len(wall) - max(count.values(), default=0)
 
 **Common bugs:**
 - Adding `nums[i]` to the running sum before using it, which puts an element on its own left side.
+- In 2D, subtracting the corner in the query instead of adding it back, or building with `cell + above + left` and forgetting `- above_left`.
 - Dropping the leading 0 from the prefix array, so index 0 needs a special case and every range is off by one.
 - Stopping early because one side "has passed" the other. With negative values, neither sum is monotone.
 - Starting the prefix map empty instead of `{0: 1}`, so subarrays that start at index 0 are missed. Or recording `prefix` before looking up `prefix - k`, so with `k = 0` each point matches itself.
