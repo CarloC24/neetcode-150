@@ -7,7 +7,7 @@ Every problem has its own folder with:
 - a shared set of test cases
 - a README covering the trade-offs, the edge cases, and the mistakes worth remembering
 
-**Progress: 13 / 150.** See [STUDY_PLAN.md](STUDY_PLAN.md) for the full checklist.
+**Progress: 14 / 150.** See [STUDY_PLAN.md](STUDY_PLAN.md) for the full checklist.
 
 ## Docs
 
@@ -29,6 +29,7 @@ Every problem has its own folder with:
 | 1 | [Two Sum](two-sum/) | Arrays & Hashing | Easy | Hash map, one pass | O(n) | O(n) |
 | 49 | [Group Anagrams](group-anagrams/) | Arrays & Hashing | Medium | Hash map keyed by 26 letter counts | O(m·n) | O(m·n) |
 | 347 | [Top K Frequent Elements](top-k-frequent-elements/) | Arrays & Hashing | Medium | Count, then bucket by count | O(n) | O(n) |
+| 36 | [Valid Sudoku](valid-sudoku/) | Arrays & Hashing | Medium | One pass, a seen-set per row, column and box | O(n²) | O(n²) |
 | 271 | [Encode and Decode Strings](encode-and-decode-strings/) | Arrays & Hashing | Medium | Length prefix per string | O(m+n) | O(m+n) |
 | 238 | [Product of Array Except Self](product-of-array-except-self/) | Arrays & Hashing | Medium | Prefix products in the output, running suffix | O(n) | O(1) |
 | 125 | [Valid Palindrome](valid-palindrome/) | Two Pointers | Easy | Two pointers | O(n) | O(1) |

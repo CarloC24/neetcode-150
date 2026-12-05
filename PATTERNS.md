@@ -28,7 +28,7 @@ The input size tells you roughly how fast the solution has to be. A judge handle
 
 ## 1. Hash set / hash map: "have I seen this before?"
 
-**Solved:** [Contains Duplicate](contains-duplicate-array/), [Two Sum](two-sum/), [Valid Anagram](valid-anagram/), [Group Anagrams](group-anagrams/), [Top K Frequent Elements](top-k-frequent-elements/), [Isomorphic Strings](isomorphic-strings/), [Find All Numbers Disappeared in an Array](find-all-numbers-disappeared-in-an-array/), [Divide Array Into Equal Pairs](divide-array-into-equal-pairs/), [Majority Element](majority-element/), [Majority Element II](majority-element-ii/), [Encode and Decode TinyURL](encode-and-decode-tinyurl/), [Design HashSet](design-hashset/), [Design HashMap](design-hashmap/) (extra practice)
+**Solved:** [Contains Duplicate](contains-duplicate-array/), [Two Sum](two-sum/), [Valid Anagram](valid-anagram/), [Group Anagrams](group-anagrams/), [Top K Frequent Elements](top-k-frequent-elements/), [Valid Sudoku](valid-sudoku/), [Isomorphic Strings](isomorphic-strings/), [Find All Numbers Disappeared in an Array](find-all-numbers-disappeared-in-an-array/), [Divide Array Into Equal Pairs](divide-array-into-equal-pairs/), [Majority Element](majority-element/), [Majority Element II](majority-element-ii/), [Encode and Decode TinyURL](encode-and-decode-tinyurl/), [Design HashSet](design-hashset/), [Design HashMap](design-hashmap/) (extra practice)
 
 **When to use it:** you need to check for duplicates, find a pair that adds up to a target, count things, or match two collections against each other. It trades O(n) memory for O(1) lookups, which turns an O(n²) nested loop into O(n).
 
@@ -66,6 +66,21 @@ for c in range(len(nums), 0, -1):
         res.append(x)
         if len(res) == k:
             return res
+```
+
+**Many sets at once** ([Valid Sudoku](valid-sudoku/)): when a value must be unique within several groups, keep one seen-set per group and check every group a cell belongs to before adding it. For a 9 × 9 grid, the box is `(r // 3, c // 3)`, or `(r // 3) * 3 + c // 3` as one number.
+
+```python
+rows, cols, boxes = defaultdict(set), defaultdict(set), defaultdict(set)
+for r in range(9):
+    for c in range(9):
+        d = board[r][c]
+        if d == ".":
+            continue
+        if d in rows[r] or d in cols[c] or d in boxes[(r // 3, c // 3)]:
+            return False
+        rows[r].add(d); cols[c].add(d); boxes[(r // 3, c // 3)].add(d)
+return True
 ```
 
 **In-place variant** ([Find All Numbers Disappeared in an Array](find-all-numbers-disappeared-in-an-array/)): when the values are exactly `1..n`, the array can be its own lookup table, because value `v` has a home at index `v - 1`. Mark "seen `v`" by making `nums[v - 1]` negative. That's O(1) space instead of a set.
@@ -134,6 +149,7 @@ def add(self, key):
 - Trusting Boyer-Moore without the majority guarantee. `[1, 2, 3]` returns `3`. If the problem doesn't promise a majority, count the candidate in a second pass.
 - Two-candidate voting that looks for an empty slot first. `[1, 1]` puts 1 in both slots, and `[1, 1, 2, 2, 2]` loses the 1.
 - Forgetting the quick length check when comparing two strings.
+- A flat box index of `r // 3 + c // 3`: boxes 1 and 3 both get 1. It needs the `* 3`, or use the tuple.
 - Top k with a heap: it must be a *min*-heap of size k, so the weakest of the top k is the one popped. Bucket sort needs n + 1 buckets, not n.
 - A grouping key that loses information: joining counts without a separator (a=1, b=11 and a=11, b=1 both give `"111000..."`), a set of letters, or a sum of letter codes.
 - In a hand-built set, appending on `add` without checking the chain first, so `add(7), add(7), remove(7)` leaves a 7 behind. In a map, `put` appending instead of updating, so `get` returns the old value. In a bitset, removing with XOR without checking `contains`, which adds a missing key.

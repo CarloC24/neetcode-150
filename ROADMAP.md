@@ -44,7 +44,7 @@ The problem list comes from [neetcode.io/solutions](https://neetcode.io/solution
 | 3 | Fri Nov 20 | ″ | [Design HashMap](https://neetcode.io/solutions/design-hashmap) (E) + ★ [Group Anagrams](https://neetcode.io/solutions/group-anagrams) (M) | 80m | Two Sum | ✅ |
 | 4 | Sat Nov 21 | ″ | ★ [Top K Frequent Elements](https://neetcode.io/solutions/top-k-frequent-elements) (M) | 50m | Majority Element | ✅ |
 | 5 | Sun Nov 22 | ″ | [Range Sum Query 2D Immutable](https://neetcode.io/solutions/range-sum-query-2d-immutable) (M) | 50m | Sort an Array | ✅ |
-| 6 | Mon Nov 23 | ″ | ★ [Valid Sudoku](https://neetcode.io/solutions/valid-sudoku) (M) | 50m | Sort Colors | |
+| 6 | Mon Nov 23 | ″ | ★ [Valid Sudoku](https://neetcode.io/solutions/valid-sudoku) (M) | 50m | Sort Colors | ✅ |
 | — | Tue Nov 24 | **Review day** | Re-solve 3 problems from this week, timed, no notes | 45m | — | |
 
 ### Week 2 · Wed Nov 25 – Tue Dec 1
