@@ -28,7 +28,7 @@ The input size tells you roughly how fast the solution has to be. A judge handle
 
 ## 1. Hash set / hash map: "have I seen this before?"
 
-**Solved:** [Contains Duplicate](contains-duplicate-array/), [Two Sum](two-sum/), [Valid Anagram](valid-anagram/), [Group Anagrams](group-anagrams/), [Top K Frequent Elements](top-k-frequent-elements/), [Valid Sudoku](valid-sudoku/), [Isomorphic Strings](isomorphic-strings/), [Find All Numbers Disappeared in an Array](find-all-numbers-disappeared-in-an-array/), [Divide Array Into Equal Pairs](divide-array-into-equal-pairs/), [Majority Element](majority-element/), [Majority Element II](majority-element-ii/), [Encode and Decode TinyURL](encode-and-decode-tinyurl/), [Design HashSet](design-hashset/), [Design HashMap](design-hashmap/) (extra practice)
+**Solved:** [Contains Duplicate](contains-duplicate-array/), [Two Sum](two-sum/), [Valid Anagram](valid-anagram/), [Group Anagrams](group-anagrams/), [Top K Frequent Elements](top-k-frequent-elements/), [Valid Sudoku](valid-sudoku/), [Longest Consecutive Sequence](longest-consecutive-sequence/), [Isomorphic Strings](isomorphic-strings/), [Find All Numbers Disappeared in an Array](find-all-numbers-disappeared-in-an-array/), [Divide Array Into Equal Pairs](divide-array-into-equal-pairs/), [Majority Element](majority-element/), [Majority Element II](majority-element-ii/), [Encode and Decode TinyURL](encode-and-decode-tinyurl/), [Design HashSet](design-hashset/), [Design HashMap](design-hashmap/) (extra practice)
 
 **When to use it:** you need to check for duplicates, find a pair that adds up to a target, count things, or match two collections against each other. It trades O(n) memory for O(1) lookups, which turns an O(n²) nested loop into O(n).
 
@@ -81,6 +81,18 @@ for r in range(9):
             return False
         rows[r].add(d); cols[c].add(d); boxes[(r // 3, c // 3)].add(d)
 return True
+```
+
+**Run starts** ([Longest Consecutive Sequence](longest-consecutive-sequence/)): to find runs of consecutive values in O(n) without sorting, put everything in a set and walk up only from values whose predecessor is missing. Each run is walked once, from its start.
+
+```python
+store = set(nums)
+for x in store:                      # the set, not nums: duplicates would re-walk
+    if x - 1 not in store:           # x starts a run
+        length = 1
+        while x + length in store:
+            length += 1
+        res = max(res, length)
 ```
 
 **In-place variant** ([Find All Numbers Disappeared in an Array](find-all-numbers-disappeared-in-an-array/)): when the values are exactly `1..n`, the array can be its own lookup table, because value `v` has a home at index `v - 1`. Mark "seen `v`" by making `nums[v - 1]` negative. That's O(1) space instead of a set.
@@ -149,6 +161,7 @@ def add(self, key):
 - Trusting Boyer-Moore without the majority guarantee. `[1, 2, 3]` returns `3`. If the problem doesn't promise a majority, count the candidate in a second pass.
 - Two-candidate voting that looks for an empty slot first. `[1, 1]` puts 1 in both slots, and `[1, 1, 2, 2, 2]` loses the 1.
 - Forgetting the quick length check when comparing two strings.
+- Walking runs from every value instead of only run starts (O(n²)), or looping over `nums` instead of the set, so a duplicated start walks its run again and again.
 - A flat box index of `r // 3 + c // 3`: boxes 1 and 3 both get 1. It needs the `* 3`, or use the tuple.
 - Top k with a heap: it must be a *min*-heap of size k, so the weakest of the top k is the one popped. Bucket sort needs n + 1 buckets, not n.
 - A grouping key that loses information: joining counts without a separator (a=1, b=11 and a=11, b=1 both give `"111000..."`), a set of letters, or a sum of letter codes.
