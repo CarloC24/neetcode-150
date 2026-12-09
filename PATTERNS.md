@@ -390,7 +390,7 @@ return False
 
 ## 7. Greedy: take the best local choice, and prove it's safe
 
-**Solved:** [Can Place Flowers](can-place-flowers/) (extra practice)
+**Solved:** [Can Place Flowers](can-place-flowers/), [Best Time to Buy and Sell Stock II](best-time-to-buy-and-sell-stock-ii/) (extra practice)
 
 **When to use it:** you're placing, picking or scheduling items one at a time, and taking the earliest (or largest, or cheapest) option never blocks a better answer later. The work is in convincing yourself of that, usually by an exchange argument: take any best answer, swap its first choice for the greedy one, and show it stays valid.
 
@@ -407,9 +407,18 @@ while i < len(bed) and n > 0:
 return n <= 0
 ```
 
+**Sum of steps** ([Best Time to Buy and Sell Stock II](best-time-to-buy-and-sell-stock-ii/)): when a long move's value is the sum of its single steps, and you're free to take any set of steps, take every step that helps. With unlimited trades, profit is the sum of every day-over-day rise. The DP behind it, `dp[i][holding]` with skip / buy / sell, is the one to keep for the variants with a cooldown, a fee or a trade limit, where the greedy breaks.
+
+```python
+profit = 0
+for i in range(1, len(prices)):
+    profit += max(0, prices[i] - prices[i - 1])   # skip the falls
+```
+
 **Common bugs:**
 - Using greedy without checking that it's safe. It often isn't (coin change with arbitrary coins), and then the problem needs DP.
 - Fixing local conflicts as you scan when the answer is one of a few fixed targets. In [Minimum Changes To Make Alternating Binary String](minimum-changes-to-make-alternating-binary-string/), flipping each clash left to right turns `"00101"` into `"01010"` (4 flips), when flipping `s[0]` gives `"10101"` (1 flip). If the valid answers can be listed, count the cost of each one instead.
+- Deep top-down recursion: 3 × 10^4 nested calls passes Python's raised recursion limit with a dict memo, but overflows the C stack through `@lru_cache`, and overflows Java's default thread stack. Prefer the bottom-up table.
 - Python's `//` rounds down, not toward zero: `(0 - 1) // 2` is `-1`, while Java's `(0 - 1) / 2` is `0`. Formulas that count capacity can go negative at the edges.
 
 **Next up:** the Greedy category in the plan (Maximum Subarray, Jump Game).

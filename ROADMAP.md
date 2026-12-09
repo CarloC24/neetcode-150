@@ -52,7 +52,7 @@ The problem list comes from [neetcode.io/solutions](https://neetcode.io/solution
 | Day | Date | Category | New problems | Est. | Review | Done |
 |---|---|---|---|---|---|---|
 | 7 | Wed Nov 25 | Arrays & Hashing | ★ [Longest Consecutive Sequence](https://neetcode.io/solutions/longest-consecutive-sequence) (M) | 50m | Encode and Decode Strings | ✅ |
-| 8 | Thu Nov 26 | ″ | [Best Time to Buy And Sell Stock II](https://neetcode.io/solutions/best-time-to-buy-and-sell-stock-ii) (M) | 50m | Concatenation of Array | |
+| 8 | Thu Nov 26 | ″ | [Best Time to Buy And Sell Stock II](https://neetcode.io/solutions/best-time-to-buy-and-sell-stock-ii) (M) | 50m | Concatenation of Array | ✅ |
 | 9 | Fri Nov 27 | ″ | [First Missing Positive](https://neetcode.io/solutions/first-missing-positive) (H) | 80m | Remove Element | |
 | 10 | Sat Nov 28 | Two Pointers | [Reverse String](https://neetcode.io/solutions/reverse-string) (E) + [Valid Palindrome II](https://neetcode.io/solutions/valid-palindrome-ii) (E) | 60m | Design HashMap | |
 | 11 | Sun Nov 29 | ″ | [Merge Strings Alternately](https://neetcode.io/solutions/merge-strings-alternately) (E) + [Merge Sorted Array](https://neetcode.io/solutions/merge-sorted-array) (E) | 60m | Top K Frequent Elements | |
