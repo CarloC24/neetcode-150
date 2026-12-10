@@ -73,6 +73,7 @@ Every problem has its own folder with:
 | 706 | [Design HashMap](design-hashmap/) | Easy | Chaining with (key, value) nodes; put updates in place | O(n/k) per call | O(k + n) |
 | 304 | [Range Sum Query 2D - Immutable](range-sum-query-2d-immutable/) | Medium | 2D prefix sums, four lookups per query | O(1) per query | O(m·n) |
 | 122 | [Best Time to Buy and Sell Stock II](best-time-to-buy-and-sell-stock-ii/) | Medium | Greedy, add every daily rise | O(n) | O(1) |
+| 41 | [First Missing Positive](first-missing-positive/) | Hard | Cycle sort: swap each v in 1..n to slot v - 1 | O(n) | O(1) |
 
 [hello-world/](hello-world/) checks that your Python and Java toolchains work. Run it first on a new machine.
 

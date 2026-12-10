@@ -28,7 +28,7 @@ The input size tells you roughly how fast the solution has to be. A judge handle
 
 ## 1. Hash set / hash map: "have I seen this before?"
 
-**Solved:** [Contains Duplicate](contains-duplicate-array/), [Two Sum](two-sum/), [Valid Anagram](valid-anagram/), [Group Anagrams](group-anagrams/), [Top K Frequent Elements](top-k-frequent-elements/), [Valid Sudoku](valid-sudoku/), [Longest Consecutive Sequence](longest-consecutive-sequence/), [Isomorphic Strings](isomorphic-strings/), [Find All Numbers Disappeared in an Array](find-all-numbers-disappeared-in-an-array/), [Divide Array Into Equal Pairs](divide-array-into-equal-pairs/), [Majority Element](majority-element/), [Majority Element II](majority-element-ii/), [Encode and Decode TinyURL](encode-and-decode-tinyurl/), [Design HashSet](design-hashset/), [Design HashMap](design-hashmap/) (extra practice)
+**Solved:** [Contains Duplicate](contains-duplicate-array/), [Two Sum](two-sum/), [Valid Anagram](valid-anagram/), [Group Anagrams](group-anagrams/), [Top K Frequent Elements](top-k-frequent-elements/), [Valid Sudoku](valid-sudoku/), [Longest Consecutive Sequence](longest-consecutive-sequence/), [Isomorphic Strings](isomorphic-strings/), [Find All Numbers Disappeared in an Array](find-all-numbers-disappeared-in-an-array/), [First Missing Positive](first-missing-positive/), [Divide Array Into Equal Pairs](divide-array-into-equal-pairs/), [Majority Element](majority-element/), [Majority Element II](majority-element-ii/), [Encode and Decode TinyURL](encode-and-decode-tinyurl/), [Design HashSet](design-hashset/), [Design HashMap](design-hashmap/) (extra practice)
 
 **When to use it:** you need to check for duplicates, find a pair that adds up to a target, count things, or match two collections against each other. It trades O(n) memory for O(1) lookups, which turns an O(n²) nested loop into O(n).
 
@@ -102,6 +102,18 @@ for x in nums:
     i = abs(x) - 1                  # abs: this slot may already be negated
     nums[i] = -abs(nums[i])         # -abs, not negation: duplicates must not flip it back
 missing = [i + 1 for i, x in enumerate(nums) if x > 0]
+```
+
+When the values are arbitrary ([First Missing Positive](first-missing-positive/)), only `1..n` can matter, since the answer is at most `n + 1`. Either clear negatives to 0 first and mark a 0 slot as `-(n + 1)`, or skip signs and cycle sort each `v` in `1..n` into slot `v - 1`:
+
+```python
+i = 0
+while i < n:
+    v = nums[i]
+    if 1 <= v <= n and nums[v - 1] != v:   # target check: a duplicate would swap forever
+        nums[i], nums[v - 1] = nums[v - 1], v
+    else:
+        i += 1
 ```
 
 **Voting variant** ([Majority Element](majority-element/)): if you only need the value that appears more than half the time, you don't need the counts at all. Boyer-Moore keeps one candidate and a count, and cancels it against each different value. The majority outnumbers everything else, so it survives. That's O(1) space instead of a map.
